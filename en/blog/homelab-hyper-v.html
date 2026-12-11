@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A homelab with Hyper-V · ICTWelt</title>
+  <meta name="description" content="A small server at home: requirements, setup and ideas.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="de" href="../../blog/homelab-hyper-v.html">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../en/index.html" aria-label="ICTWelt – Home"><img src="../../assets/img/logo-c-light.svg" alt="ICTWelt" width="161" height="36"></a>
+    <nav class="nav">
+      <a href="../../en/index.html#themen" class="hide-sm">Topics</a>
+      <a href="../../en/index.html#projekte">Projects</a>
+      <a href="../../en/index.html#blog">Blog</a>
+      <a href="../../en/index.html#kontakt">Contact</a>
+      <a href="../../blog/homelab-hyper-v.html" class="lang" lang="de" hreflang="de">DE</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <a class="back" href="../../en/index.html#blog">← All articles</a>
+  <h1>A homelab with Hyper-V</h1>
+  <p class="date">December 2026 · 5 min read</p>
+  <p>A homelab is a small test lab at home. It lets you try new technology safely, make mistakes and learn from them – without putting a production system at risk. With Hyper-V, everything you need is already part of Windows.</p>
+  <h2>Requirements</h2>
+  <ul>
+    <li><strong>Windows 10/11 Pro, Enterprise or Education</strong> or Windows Server – the Home editions do not include Hyper-V.</li>
+    <li><strong>A 64-bit CPU with virtualisation</strong> (Intel VT-x or AMD-V), enabled in BIOS/UEFI.</li>
+    <li><strong>Enough memory:</strong> 16 GB is a good start, 32 GB or more allows bigger labs.</li>
+    <li><strong>An SSD</strong> for the virtual disks – the biggest single difference in speed.</li>
+  </ul>
+  <h2>Setup in a few lines</h2>
+  <p>You can of course click everything together in Hyper-V Manager. PowerShell is faster and repeatable:</p>
+  <pre><code># Enable Hyper-V (as administrator, then reboot)
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+
+# Create an external switch on the network adapter
+New-VMSwitch -Name 'External' -NetAdapterName 'Ethernet' -AllowManagementOS $true
+
+# New VM (generation 2) with 4 GB RAM and a 60 GB disk
+New-VM -Name 'LAB-DC01' -Generation 2 -MemoryStartupBytes 4GB `
+       -NewVHDPath 'D:\VMs\LAB-DC01.vhdx' -NewVHDSizeBytes 60GB -SwitchName 'External'
+
+# Take a checkpoint before experimenting
+Checkpoint-VM -Name 'LAB-DC01' -SnapshotName 'Before test'</code></pre>
+  <p>The adapter name is shown by <code>Get-NetAdapter</code>. An “external” switch connects the VMs to your normal home network; an “internal” or “private” switch keeps them separate – ideal for riskier tests.</p>
+  <h2>Ideas for your own lab</h2>
+  <ul>
+    <li><strong>Your own test domain</strong> with a domain controller, Group Policy and a few clients</li>
+    <li><strong>A media server</strong> for films, music and photos on the home network</li>
+    <li><strong>Getting to know Linux</strong> – several distributions side by side</li>
+    <li><strong>Testing updates and scripts</strong> before they reach real systems</li>
+    <li><strong>Trying out monitoring</strong>, for example with your own PowerShell reports</li>
+  </ul>
+  <h2>Practical tips</h2>
+  <ul>
+    <li>Take a <strong>checkpoint</strong> before every experiment – one click and everything is back as it was.</li>
+    <li>Checkpoints are <strong>not a backup</strong>: export or back up important VMs as well.</li>
+    <li><strong>Separate the lab from the home network</strong> when testing security tools or unknown software.</li>
+    <li><strong>Document</strong> what you build – your future self will be grateful.</li>
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/logo-c-light.svg" alt="ICTWelt" width="116" height="26">
+    <span>© 2026 ICTWelt · No cookies, no tracking</span>
+    <span><a href="https://github.com/ictwelt" rel="noopener">GitHub</a> · <a href="../../impressum.html">Legal notice &amp; privacy (German)</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

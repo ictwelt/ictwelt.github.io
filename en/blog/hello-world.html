@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello world – why ICTWelt? · ICTWelt</title>
+  <meta name="description" content="What ICTWelt stands for and which topics will appear here.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="de" href="../../blog/hallo-welt.html">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../en/index.html" aria-label="ICTWelt – Home"><img src="../../assets/img/logo-c-light.svg" alt="ICTWelt" width="161" height="36"></a>
+    <nav class="nav">
+      <a href="../../en/index.html#themen" class="hide-sm">Topics</a>
+      <a href="../../en/index.html#projekte">Projects</a>
+      <a href="../../en/index.html#blog">Blog</a>
+      <a href="../../en/index.html#kontakt">Contact</a>
+      <a href="../../blog/hallo-welt.html" class="lang" lang="de" hreflang="de">DE</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <a class="back" href="../../en/index.html#blog">← All articles</a>
+  <h1>Hello world – why ICTWelt?</h1>
+  <p class="date">December 2026 · 2 min read</p>
+  <p>“One world, without borders” – ICTWelt started under this motto a few years ago. Now the site finally gets some content.</p>
+  <h2>What this is about</h2>
+  <p>IT is more than a single tool or product. Servers, networks, cloud, security, artificial intelligence and good IT management all work together. ICTWelt collects knowledge from all these areas – practical and clearly explained.</p>
+  <h2>The favourite tool</h2>
+  <p>Much of what gets solved in everyday IT ends up in a PowerShell script. A small example – which automatic services are not running right now?</p>
+  <pre><code>Get-CimInstance Win32_Service -Filter "StartMode='Auto' AND State&lt;&gt;'Running'" |
+    Select-Object Name, DisplayName, State</code></pre>
+  <h2>What comes next</h2>
+  <ul>
+    <li>Analyses of IT outages and current developments</li>
+    <li>Experiences from infrastructure, networking and homelab projects</li>
+    <li>Thoughts on AI, IT security and IT service management</li>
+    <li>Tips and scripts around automation</li>
+  </ul>
+  <p>Thanks for stopping by!</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/logo-c-light.svg" alt="ICTWelt" width="116" height="26">
+    <span>© 2026 ICTWelt · No cookies, no tracking</span>
+    <span><a href="https://github.com/ictwelt" rel="noopener">GitHub</a> · <a href="../../impressum.html">Legal notice &amp; privacy (German)</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Große IT-Ausfälle verstehen · ICTWelt</title>
+  <meta name="description" content="Was hinter großen IT-Störungen steckt – und was Admins daraus lernen können.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="../en/blog/understanding-it-outages.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="ICTWelt – Startseite"><img src="../assets/img/logo-c-light.svg" alt="ICTWelt" width="161" height="36"></a>
+    <nav class="nav">
+      <a href="../index.html#themen" class="hide-sm">Themen</a>
+      <a href="../index.html#projekte">Projekte</a>
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#kontakt">Kontakt</a>
+      <a href="../en/blog/understanding-it-outages.html" class="lang" lang="en" hreflang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <a class="back" href="../index.html#blog">← Alle Artikel</a>
+  <h1>Große IT-Ausfälle verstehen</h1>
+  <p class="date">Dezember 2026 · 4 Min. Lesezeit</p>
+  <p>Wenn bei einem großen Anbieter etwas schiefgeht, merken es Millionen Menschen gleichzeitig: Flughäfen stehen still, Kassen funktionieren nicht, E-Mails kommen nicht an. Solche Ausfälle wirken oft rätselhaft – dabei folgen sie meist wenigen, gut bekannten Mustern.</p>
+  <h2>Ein bekanntes Beispiel: Juli 2024</h2>
+  <p>Am 19. Juli 2024 verteilte der Sicherheitsanbieter CrowdStrike ein fehlerhaftes Update für seine Software „Falcon“. Weil diese Software tief im Windows-System arbeitet, stürzten weltweit rund 8,5 Millionen Windows-Geräte mit einem Bluescreen ab und starteten immer wieder neu. Die Ursache lag also nicht bei Windows selbst, sondern bei einer Drittsoftware mit sehr weitreichenden Rechten. Viele Geräte mussten anschließend von Hand repariert werden.</p>
+  <h2>Die typischen Ursachen</h2>
+  <ul>
+    <li><strong>Fehlerhafte Updates oder Konfigurationsänderungen</strong> – die mit Abstand häufigste Ursache. Eine kleine Änderung wird sehr schnell an sehr viele Systeme verteilt.</li>
+    <li><strong>Zentrale Abhängigkeiten</strong> – fällt ein Dienst wie Anmeldung, DNS oder ein Content-Delivery-Netz aus, reißt er viele andere Dienste mit.</li>
+    <li><strong>Kapazität und Überlast</strong> – ein Teil des Systems fällt aus, der Rest wird überlastet und folgt.</li>
+    <li><strong>Hardware, Strom, Kühlung</strong> – in großen Rechenzentren seltener, aber nicht ausgeschlossen.</li>
+  </ul>
+  <h2>Was Admins daraus lernen können</h2>
+  <ul>
+    <li><strong>Gestaffelt ausrollen:</strong> Updates erst auf wenigen Test- oder Pilotgeräten, dann schrittweise auf alle.</li>
+    <li><strong>Wiederherstellung üben:</strong> BitLocker-Schlüssel, Notfall-Zugänge und Boot-Medien müssen im Ernstfall schnell griffbereit sein.</li>
+    <li><strong>Abhängigkeiten kennen:</strong> Welche Dienste hängen an der Cloud, an der Anmeldung, am DNS? Eine einfache Übersicht hilft im Notfall enorm.</li>
+    <li><strong>Status-Seiten beobachten:</strong> Die Service-Integrität im Microsoft-365-Admin-Center und die Azure-Statusseite zeigen oft schnell, ob das Problem beim Anbieter liegt.</li>
+    <li><strong>Kommunikation planen:</strong> Wer informiert die Nutzer, und über welchen Kanal, wenn E-Mail selbst ausgefallen ist?</li>
+  </ul>
+  <h2>Fazit</h2>
+  <p>Ausfälle lassen sich nie ganz verhindern. Aber wer schrittweise ausrollt, seine Abhängigkeiten kennt und die Wiederherstellung geübt hat, ist deutlich schneller wieder online.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../assets/img/logo-c-light.svg" alt="ICTWelt" width="116" height="26">
+    <span>© 2026 ICTWelt · Keine Cookies, kein Tracking</span>
+    <span><a href="https://github.com/ictwelt" rel="noopener">GitHub</a> · <a href="../impressum.html">Impressum &amp; Datenschutz</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

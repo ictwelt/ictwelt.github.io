@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homelab mit Hyper-V · ICTWelt</title>
+  <meta name="description" content="Ein eigener kleiner Server zu Hause: Voraussetzungen, Einrichtung und Ideen.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="../en/blog/homelab-hyper-v.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="ICTWelt – Startseite"><img src="../assets/img/logo-c-light.svg" alt="ICTWelt" width="161" height="36"></a>
+    <nav class="nav">
+      <a href="../index.html#themen" class="hide-sm">Themen</a>
+      <a href="../index.html#projekte">Projekte</a>
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#kontakt">Kontakt</a>
+      <a href="../en/blog/homelab-hyper-v.html" class="lang" lang="en" hreflang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <a class="back" href="../index.html#blog">← Alle Artikel</a>
+  <h1>Homelab mit Hyper-V</h1>
+  <p class="date">Dezember 2026 · 5 Min. Lesezeit</p>
+  <p>Ein Homelab ist ein kleines Testlabor zu Hause. Hier kann man neue Technik gefahrlos ausprobieren, Fehler machen und daraus lernen – ohne ein Produktivsystem zu gefährden. Mit Hyper-V ist alles Nötige bereits in Windows enthalten.</p>
+  <h2>Voraussetzungen</h2>
+  <ul>
+    <li><strong>Windows 10/11 Pro, Enterprise oder Education</strong> bzw. Windows Server – in den Home-Editionen fehlt Hyper-V.</li>
+    <li><strong>Ein 64-Bit-Prozessor mit Virtualisierung</strong> (Intel VT-x bzw. AMD-V), im BIOS/UEFI aktiviert.</li>
+    <li><strong>Genug Arbeitsspeicher:</strong> 16 GB sind ein guter Start, 32 GB oder mehr machen größere Labore möglich.</li>
+    <li><strong>Eine SSD</strong> für die virtuellen Festplatten – das macht den größten Unterschied bei der Geschwindigkeit.</li>
+  </ul>
+  <h2>Einrichtung in wenigen Zeilen</h2>
+  <p>Natürlich lässt sich alles im Hyper-V-Manager zusammenklicken. Schneller und wiederholbar geht es mit PowerShell:</p>
+  <pre><code># Hyper-V aktivieren (als Administrator, danach Neustart)
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+
+# Externen Switch an der Netzwerkkarte anlegen
+New-VMSwitch -Name 'Extern' -NetAdapterName 'Ethernet' -AllowManagementOS $true
+
+# Neue VM (Generation 2) mit 4 GB RAM und 60-GB-Festplatte
+New-VM -Name 'LAB-DC01' -Generation 2 -MemoryStartupBytes 4GB `
+       -NewVHDPath 'D:\VMs\LAB-DC01.vhdx' -NewVHDSizeBytes 60GB -SwitchName 'Extern'
+
+# Vor Experimenten einen Prüfpunkt setzen
+Checkpoint-VM -Name 'LAB-DC01' -SnapshotName 'Vor dem Test'</code></pre>
+  <p>Der Name der Netzwerkkarte steht in <code>Get-NetAdapter</code>. Ein „externer“ Switch verbindet die VMs mit dem normalen Heimnetz, ein „interner“ oder „privater“ Switch hält sie davon getrennt – ideal für riskantere Tests.</p>
+  <h2>Ideen für das eigene Labor</h2>
+  <ul>
+    <li><strong>Eigene Testdomäne</strong> mit Domänencontroller, Gruppenrichtlinien und einigen Clients</li>
+    <li><strong>Mediaserver</strong> für Filme, Musik und Fotos im Heimnetz</li>
+    <li><strong>Linux kennenlernen</strong> – mehrere Distributionen nebeneinander</li>
+    <li><strong>Updates und Skripte testen</strong>, bevor sie auf echte Systeme kommen</li>
+    <li><strong>Monitoring ausprobieren</strong>, zum Beispiel mit eigenen PowerShell-Berichten</li>
+  </ul>
+  <h2>Tipps aus der Praxis</h2>
+  <ul>
+    <li>Vor jedem Experiment einen <strong>Prüfpunkt</strong> setzen – ein Klick, und alles ist wieder wie vorher.</li>
+    <li>Prüfpunkte sind <strong>kein Backup</strong>: Wichtige VMs zusätzlich exportieren oder sichern.</li>
+    <li>Den Laborbereich <strong>vom Heimnetz trennen</strong>, wenn Sicherheitswerkzeuge oder unbekannte Software getestet werden.</li>
+    <li><strong>Dokumentieren</strong>, was man aufbaut – das spätere Ich wird dankbar sein.</li>
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../assets/img/logo-c-light.svg" alt="ICTWelt" width="116" height="26">
+    <span>© 2026 ICTWelt · Keine Cookies, kein Tracking</span>
+    <span><a href="https://github.com/ictwelt" rel="noopener">GitHub</a> · <a href="../impressum.html">Impressum &amp; Datenschutz</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

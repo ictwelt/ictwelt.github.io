@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SystemHealthReport · ICTWelt</title>
+  <meta name="description" content="PowerShell script: checks disk space and uptime across many Windows computers and builds a colour-coded HTML report.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="de" href="../../projekte/systemhealthreport.html">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../en/index.html" aria-label="ICTWelt – Home"><img src="../../assets/img/logo-c-light.svg" alt="ICTWelt" width="161" height="36"></a>
+    <nav class="nav">
+      <a href="../../en/index.html#themen" class="hide-sm">Topics</a>
+      <a href="../../en/index.html#projekte">Projects</a>
+      <a href="../../en/index.html#blog">Blog</a>
+      <a href="../../en/index.html#kontakt">Contact</a>
+      <a href="../../projekte/systemhealthreport.html" class="lang" lang="de" hreflang="de">DE</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <a class="back" href="../../en/index.html#projekte">← All projects</a>
+  <h1>SystemHealthReport</h1>
+  <p class="date">PowerShell · Version 1.0.0 · MIT licence</p>
+  <p>SystemHealthReport is a PowerShell script for admins who want to know quickly how their Windows computers are doing. It checks <strong>free disk space</strong> and <strong>uptime since the last reboot</strong> – on one or many computers – and summarises everything in a clear, colour-coded <strong>HTML report</strong>.</p>
+  <h2>Features</h2>
+  <ul>
+    <li>Runs on <strong>Windows PowerShell 5.1</strong> and <strong>PowerShell 7</strong></li>
+    <li>Connects via CIM – WinRM first, automatically falling back to DCOM</li>
+    <li>Self-contained HTML report in a single file, no external dependencies</li>
+    <li>Also outputs objects – for example for export to CSV</li>
+    <li>Configurable thresholds and full help via <code>Get-Help -Full</code></li>
+  </ul>
+  <h2>Status levels</h2>
+  <table>
+    <tr><th>Status</th><th>Meaning (defaults, configurable)</th></tr>
+    <tr><td><span class="st ok">OK</span></td><td>Everything is fine</td></tr>
+    <tr><td><span class="st warn">Warning</span></td><td>Less than 20 % free disk space or more than 30 days without a reboot</td></tr>
+    <tr><td><span class="st crit">Critical</span></td><td>Less than 10 % free disk space</td></tr>
+    <tr><td><span class="st off">Offline</span></td><td>Computer not reachable</td></tr>
+  </table>
+  <h2>Examples</h2>
+  <pre><code># Check the local computer only
+.\Get-SystemHealthReport.ps1
+
+# Several computers directly
+.\Get-SystemHealthReport.ps1 -ComputerName PC01, PC02, SRV01
+
+# Computer list from a text file (one name per line)
+.\Get-SystemHealthReport.ps1 -ComputerListPath .\computers.txt
+
+# Computers from Active Directory (RSAT ActiveDirectory module)
+Get-ADComputer -Filter 'Enabled -eq $true' -SearchBase 'OU=Clients,DC=contoso,DC=com' |
+    .\Get-SystemHealthReport.ps1 -OutputPath C:\Reports\health.html</code></pre>
+  <h2>Source code</h2>
+  <p>The script is open source under the MIT licence. Source code, documentation and releases are on GitHub.</p>
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/ictwelt/SystemHealthReport" rel="noopener">Source code on GitHub</a>
+    <a class="btn" href="https://github.com/ictwelt/SystemHealthReport/releases/latest" rel="noopener">Download latest release</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/logo-c-light.svg" alt="ICTWelt" width="116" height="26">
+    <span>© 2026 ICTWelt · No cookies, no tracking</span>
+    <span><a href="https://github.com/ictwelt" rel="noopener">GitHub</a> · <a href="../../impressum.html">Legal notice &amp; privacy (German)</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

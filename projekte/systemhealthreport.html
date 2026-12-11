@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SystemHealthReport · ICTWelt</title>
+  <meta name="description" content="PowerShell-Skript: prüft Speicherplatz und Laufzeit vieler Windows-Rechner und erstellt einen farbigen HTML-Bericht.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="../en/projects/systemhealthreport.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="ICTWelt – Startseite"><img src="../assets/img/logo-c-light.svg" alt="ICTWelt" width="161" height="36"></a>
+    <nav class="nav">
+      <a href="../index.html#themen" class="hide-sm">Themen</a>
+      <a href="../index.html#projekte">Projekte</a>
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#kontakt">Kontakt</a>
+      <a href="../en/projects/systemhealthreport.html" class="lang" lang="en" hreflang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <a class="back" href="../index.html#projekte">← Alle Projekte</a>
+  <h1>SystemHealthReport</h1>
+  <p class="date">PowerShell · Version 1.0.0 · MIT-Lizenz</p>
+  <p>SystemHealthReport ist ein PowerShell-Skript für Admins, die schnell wissen wollen, wie es ihren Windows-Rechnern geht. Es prüft <strong>freien Speicherplatz</strong> und <strong>Laufzeit seit dem letzten Neustart</strong> – auf einem oder vielen Rechnern – und fasst alles in einem übersichtlichen, farbigen <strong>HTML-Bericht</strong> zusammen.</p>
+  <h2>Funktionen</h2>
+  <ul>
+    <li>Läuft unter <strong>Windows PowerShell 5.1</strong> und <strong>PowerShell 7</strong></li>
+    <li>Verbindung über CIM – zuerst per WinRM, bei Bedarf automatisch per DCOM</li>
+    <li>Eigenständiger HTML-Bericht in einer einzigen Datei, ohne externe Abhängigkeiten</li>
+    <li>Gibt zusätzlich Objekte aus – zum Beispiel für den Export als CSV</li>
+    <li>Einstellbare Schwellenwerte und vollständige Hilfe über <code>Get-Help -Full</code></li>
+  </ul>
+  <h2>Statusstufen</h2>
+  <table>
+    <tr><th>Status</th><th>Bedeutung (Standardwerte, einstellbar)</th></tr>
+    <tr><td><span class="st ok">OK</span></td><td>Alles im grünen Bereich</td></tr>
+    <tr><td><span class="st warn">Warning</span></td><td>Weniger als 20 % freier Speicher oder länger als 30 Tage ohne Neustart</td></tr>
+    <tr><td><span class="st crit">Critical</span></td><td>Weniger als 10 % freier Speicher</td></tr>
+    <tr><td><span class="st off">Offline</span></td><td>Rechner nicht erreichbar</td></tr>
+  </table>
+  <h2>Beispiele</h2>
+  <pre><code># Nur den eigenen Rechner prüfen
+.\Get-SystemHealthReport.ps1
+
+# Mehrere Rechner direkt angeben
+.\Get-SystemHealthReport.ps1 -ComputerName PC01, PC02, SRV01
+
+# Rechnerliste aus einer Textdatei (ein Name pro Zeile)
+.\Get-SystemHealthReport.ps1 -ComputerListPath .\computers.txt
+
+# Rechner aus dem Active Directory (RSAT-Modul ActiveDirectory)
+Get-ADComputer -Filter 'Enabled -eq $true' -SearchBase 'OU=Clients,DC=contoso,DC=com' |
+    .\Get-SystemHealthReport.ps1 -OutputPath C:\Reports\health.html</code></pre>
+  <h2>Quellcode</h2>
+  <p>Das Skript ist Open Source unter der MIT-Lizenz. Quellcode, Dokumentation und Versionen findest du auf GitHub.</p>
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/ictwelt/SystemHealthReport" rel="noopener">Quellcode auf GitHub</a>
+    <a class="btn" href="https://github.com/ictwelt/SystemHealthReport/releases/latest" rel="noopener">Neueste Version herunterladen</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../assets/img/logo-c-light.svg" alt="ICTWelt" width="116" height="26">
+    <span>© 2026 ICTWelt · Keine Cookies, kein Tracking</span>
+    <span><a href="https://github.com/ictwelt" rel="noopener">GitHub</a> · <a href="../impressum.html">Impressum &amp; Datenschutz</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

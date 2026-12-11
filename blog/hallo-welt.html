@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hallo Welt – warum ICTWelt? · ICTWelt</title>
+  <meta name="description" content="Wofür ICTWelt steht und welche Themen hier erscheinen.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="../en/blog/hello-world.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="ICTWelt – Startseite"><img src="../assets/img/logo-c-light.svg" alt="ICTWelt" width="161" height="36"></a>
+    <nav class="nav">
+      <a href="../index.html#themen" class="hide-sm">Themen</a>
+      <a href="../index.html#projekte">Projekte</a>
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#kontakt">Kontakt</a>
+      <a href="../en/blog/hello-world.html" class="lang" lang="en" hreflang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <a class="back" href="../index.html#blog">← Alle Artikel</a>
+  <h1>Hallo Welt – warum ICTWelt?</h1>
+  <p class="date">Dezember 2026 · 2 Min. Lesezeit</p>
+  <p>„Eine Welt, ohne Grenzen“ – unter diesem Motto ist ICTWelt vor einigen Jahren entstanden. Jetzt bekommt die Seite endlich Inhalt.</p>
+  <h2>Worum es hier geht</h2>
+  <p>IT ist mehr als ein einzelnes Werkzeug oder Produkt. Server, Netzwerke, Cloud, Sicherheit, künstliche Intelligenz und gutes IT-Management greifen ineinander. ICTWelt sammelt Wissen aus all diesen Bereichen – praxisnah und verständlich erklärt.</p>
+  <h2>Das Lieblingswerkzeug</h2>
+  <p>Vieles, was im IT-Alltag gelöst wird, endet in einem PowerShell-Skript. Ein kleines Beispiel – welche automatischen Dienste laufen gerade nicht?</p>
+  <pre><code>Get-CimInstance Win32_Service -Filter "StartMode='Auto' AND State&lt;&gt;'Running'" |
+    Select-Object Name, DisplayName, State</code></pre>
+  <h2>Was als Nächstes kommt</h2>
+  <ul>
+    <li>Analysen zu IT-Störungen und aktuellen Entwicklungen</li>
+    <li>Erfahrungen aus Infrastruktur-, Netzwerk- und Homelab-Projekten</li>
+    <li>Gedanken zu KI, IT-Sicherheit und IT-Service-Management</li>
+    <li>Tipps und Skripte rund um Automatisierung</li>
+  </ul>
+  <p>Danke fürs Vorbeischauen!</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../assets/img/logo-c-light.svg" alt="ICTWelt" width="116" height="26">
+    <span>© 2026 ICTWelt · Keine Cookies, kein Tracking</span>
+    <span><a href="https://github.com/ictwelt" rel="noopener">GitHub</a> · <a href="../impressum.html">Impressum &amp; Datenschutz</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

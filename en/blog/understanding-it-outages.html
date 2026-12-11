@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding major IT outages · ICTWelt</title>
+  <meta name="description" content="What is behind major IT incidents – and what admins can learn from them.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="de" href="../../blog/it-ausfaelle-verstehen.html">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../en/index.html" aria-label="ICTWelt – Home"><img src="../../assets/img/logo-c-light.svg" alt="ICTWelt" width="161" height="36"></a>
+    <nav class="nav">
+      <a href="../../en/index.html#themen" class="hide-sm">Topics</a>
+      <a href="../../en/index.html#projekte">Projects</a>
+      <a href="../../en/index.html#blog">Blog</a>
+      <a href="../../en/index.html#kontakt">Contact</a>
+      <a href="../../blog/it-ausfaelle-verstehen.html" class="lang" lang="de" hreflang="de">DE</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <a class="back" href="../../en/index.html#blog">← All articles</a>
+  <h1>Understanding major IT outages</h1>
+  <p class="date">December 2026 · 4 min read</p>
+  <p>When something goes wrong at a major provider, millions of people notice at once: airports grind to a halt, tills stop working, e-mails don’t arrive. Such outages often look mysterious – yet they usually follow a few well-known patterns.</p>
+  <h2>A well-known example: July 2024</h2>
+  <p>On 19 July 2024 the security vendor CrowdStrike shipped a faulty update for its “Falcon” software. Because this software works deep inside Windows, around 8.5 million Windows devices worldwide crashed with a blue screen and kept rebooting. The cause was not Windows itself but third-party software with very far-reaching privileges. Many devices then had to be repaired by hand.</p>
+  <h2>The typical causes</h2>
+  <ul>
+    <li><strong>Faulty updates or configuration changes</strong> – by far the most common cause. A small change is pushed very quickly to a very large number of systems.</li>
+    <li><strong>Central dependencies</strong> – when a service such as sign-in, DNS or a content delivery network fails, it takes many other services down with it.</li>
+    <li><strong>Capacity and overload</strong> – one part of the system fails, the rest gets overloaded and follows.</li>
+    <li><strong>Hardware, power, cooling</strong> – rarer in large data centres, but not impossible.</li>
+  </ul>
+  <h2>What admins can learn</h2>
+  <ul>
+    <li><strong>Roll out in stages:</strong> updates first to a few test or pilot devices, then gradually to everyone.</li>
+    <li><strong>Practise recovery:</strong> BitLocker keys, emergency access and boot media must be ready to hand when it matters.</li>
+    <li><strong>Know your dependencies:</strong> which services rely on the cloud, on sign-in, on DNS? A simple overview helps enormously in an emergency.</li>
+    <li><strong>Watch status pages:</strong> Service health in the Microsoft 365 admin center and the Azure status page often show quickly whether the problem is on the provider’s side.</li>
+    <li><strong>Plan communication:</strong> who informs users, and through which channel, if e-mail itself is down?</li>
+  </ul>
+  <h2>Conclusion</h2>
+  <p>Outages can never be prevented completely. But anyone who rolls out in stages, knows their dependencies and has practised recovery is back online much faster.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/logo-c-light.svg" alt="ICTWelt" width="116" height="26">
+    <span>© 2026 ICTWelt · No cookies, no tracking</span>
+    <span><a href="https://github.com/ictwelt" rel="noopener">GitHub</a> · <a href="../../impressum.html">Legal notice &amp; privacy (German)</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
