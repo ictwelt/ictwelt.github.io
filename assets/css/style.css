@@ -231,3 +231,13 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.12; margin: 0 0 .9r
 .st.crit { background: rgba(255,95,87,.15); color: #ff8a84; }
 .st.off { background: rgba(152,164,184,.15); color: var(--muted); }
 .article h3 { font-size: 1.1rem; margin-top: 1.6rem; }
+
+/* Artikelbild, Quellen, Diskussion (Blog) */
+.article .hero-img { margin: 1.4rem 0 2.2rem; }
+.article .hero-img img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); background: #0b1020; }
+.article figcaption { margin-top: .6rem; font-size: .8rem; color: var(--muted); }
+.article figcaption a { color: var(--muted); }
+.article figcaption a:hover { color: var(--gold-2); }
+.article .sources li { font-size: .92rem; }
+.discuss { margin-top: 3rem; padding: 1.6rem; border-radius: var(--radius); border: 1px solid var(--border); background: linear-gradient(180deg, var(--surface-2), var(--surface)); }
+.discuss p { margin: 0 0 1.1rem; }
