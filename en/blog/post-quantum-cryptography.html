@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post-quantum cryptography: “harvest now, decrypt later” · ICTWelt</title>
+  <meta name="description" content="Why encrypted data is already at risk today, what the NSA and BSI recommend, and how Windows admins can prepare.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="de" href="../../blog/post-quanten-kryptografie.html">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../en/index.html" aria-label="ICTWelt – Home"><img src="../../assets/img/logo-c-light.svg" alt="ICTWelt" width="161" height="36"></a>
+    <nav class="nav">
+      <a href="../../en/index.html#themen" class="hide-sm">Topics</a>
+      <a href="../../en/index.html#projekte">Projects</a>
+      <a href="../../en/index.html#blog">Blog</a>
+      <a href="../../en/index.html#kontakt">Contact</a>
+      <a href="../../blog/post-quanten-kryptografie.html" class="lang" lang="de" hreflang="de">DE</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <a class="back" href="../../en/index.html#blog">← All articles</a>
+  <h1>Post-quantum cryptography: “harvest now, decrypt later”</h1>
+  <p class="date">15 December 2026 · 6 min read</p>
+
+  <figure class="hero-img">
+    <img src="../../assets/img/blog/pqc-quantencomputer.svg" alt="Computer-generated image of a quantum computer with golden plates and silver wiring on a black background" width="960" height="540" loading="eager">
+    <figcaption>Image: <a href="https://unsplash.com/photos/7dRmpT3vxV8" rel="noopener">“Quantum computer with gold plates”</a> by <a href="https://unsplash.com/@planetvolumes" rel="noopener">Planet Volumes</a> on <a href="https://unsplash.com/" rel="noopener">Unsplash</a></figcaption>
+  </figure>
+
+  <p>Quantum computers can’t break today’s encryption yet. So why is everyone talking about it right now? The answer comes down to three words: <strong>“harvest now, decrypt later”</strong>.</p>
+
+  <h2>The problem: data with a long shelf life</h2>
+  <p>Attackers can record encrypted traffic today and simply store it. Once quantum computers are powerful enough, that recording can be decrypted after the fact. The algorithms at risk are mainly the <strong>asymmetric ones</strong> such as RSA and elliptic curves (ECC), which are used to agree on keys and to create signatures.</p>
+  <p>For a lot of data this doesn’t matter – nobody will care about today’s order confirmation in ten years. It is different for data that has to <strong>stay confidential for years</strong>: health and HR records, research results, contracts, trade secrets, credentials. For that data the risk doesn’t start with the first large quantum computer – it starts today.</p>
+
+  <h2>What is happening right now</h2>
+  <h3>NSA: “immediately accelerate”</h3>
+  <p>On 2 December 2026 the US National Security Agency advised owners, operators and vendors of National Security Systems to <em>immediately accelerate</em> their transition to post-quantum cryptography (PQC). Among its reasons: recently disclosed findings about weaknesses in existing cryptography – discovered with the help of AI – and the “harvest now, decrypt later” risk. Formally the advice targets US national security systems and their suppliers, but it is a clear signal for everyone else.</p>
+
+  <h3>Germany’s BSI: clear deadlines in TR-02102</h3>
+  <p>In Germany, the Federal Office for Information Security (BSI) set fixed end dates for the first time in its Technical Guideline <strong>TR-02102-1</strong> (version 2026-01):</p>
+  <ul>
+    <li><strong>End of 2031:</strong> classical key agreement (e.g. RSA, ECDH) should no longer be used on its own, only in combination with post-quantum schemes.</li>
+    <li><strong>End of 2030:</strong> the same deadline for applications with a very high protection requirement.</li>
+    <li><strong>End of 2035:</strong> for classical signature schemes on their own.</li>
+  </ul>
+  <p>TR-02102 is formally a recommendation. But because public authorities, certifications and regulated industries build on it, it is often treated as the “state of the art” in practice.</p>
+
+  <h2>The good news for Windows admins</h2>
+  <p>The new algorithms standardised by NIST have already arrived in Windows:</p>
+  <ul>
+    <li><strong>ML-KEM</strong> (key exchange, FIPS 203) and <strong>ML-DSA</strong> (signatures, FIPS 204) have been generally available in the cryptography APIs of <strong>Windows 11</strong> and <strong>Windows Server 2025</strong> since the November 2025 update, and in .NET 10 as well.</li>
+    <li>During 2026 more building blocks followed, for example ML-DSA certificates in Active Directory Certificate Services (AD CS) on Windows Server 2025 and a <strong>hybrid post-quantum key exchange in TLS 1.3</strong>.</li>
+    <li>Note: the post-quantum TLS groups are <strong>not enabled by default</strong> on Windows 11 and Windows Server 2025. They require TLS 1.3 and are switched on via PowerShell or Group Policy (ECC curve order) – test before you roll out.</li>
+  </ul>
+
+  <h2>Don’t panic – prepare: 4 steps</h2>
+  <h3>1. Know where you use cryptography</h3>
+  <p>No inventory, no migration. Where do you use TLS, VPN, SSH, certificates and your own PKI? Which algorithms and key sizes, which lifetimes? Which data has to stay confidential, and for how long? That tells you where to start: systems with long-lived, sensitive data come first.</p>
+
+  <h3>2. Move to TLS 1.3 wherever possible</h3>
+  <p>Post-quantum key exchange only works with TLS 1.3 – older versions don’t support it. If you still run TLS 1.0/1.1 or many TLS 1.2 exceptions, clean that up first. It improves security even without quantum computers.</p>
+
+  <h3>3. Ask vendors about PQC – before you buy</h3>
+  <p>Firewalls, VPN gateways, printers, controllers and appliances often run for ten years or more. Before buying, ask: does the device support post-quantum key exchange? Can it verify post-quantum signatures? Is there a firmware update for it – and when?</p>
+
+  <h3>4. Build crypto-agility</h3>
+  <p>Systems should be able to switch algorithms without a redesign: no hard-coded algorithms, central configuration, automated certificate deployment, short lifetimes. If you are agile today, you can switch tomorrow – whatever algorithm comes next.</p>
+
+  <h2>A first step for your inventory – with PowerShell</h2>
+  <p>A small start: which certificates are in the computer store, with which algorithm, and how long are they valid?</p>
+  <pre><code>Get-ChildItem Cert:\LocalMachine\My |
+    Select-Object Subject, NotAfter,
+        @{n='Algorithm'; e={ $_.PublicKey.Oid.FriendlyName }}</code></pre>
+  <p>A bit more detailed – with key size, signature algorithm and CSV export:</p>
+  <pre><code>$stores = 'Cert:\LocalMachine\My', 'Cert:\LocalMachine\WebHosting'
+
+Get-ChildItem -Path $stores -ErrorAction SilentlyContinue |
+    Select-Object @{n='Computer';  e={ $env:COMPUTERNAME }},
+                  Subject, Issuer, NotAfter,
+                  @{n='Algorithm'; e={ $_.PublicKey.Oid.FriendlyName }},
+                  @{n='KeySize';   e={ try { $_.PublicKey.Key.KeySize } catch { $null } }},
+                  @{n='Signature'; e={ $_.SignatureAlgorithm.FriendlyName }} |
+    Export-Csv -Path .\cert-inventory.csv -NoTypeInformation -Encoding UTF8</code></pre>
+  <p>With <code>Invoke-Command -ComputerName SRV01, SRV02 -ScriptBlock { … }</code> you can run the same on several servers. <code>Get-TlsEccCurve</code> shows which key exchange groups are enabled for TLS.</p>
+
+  <h2>Conclusion</h2>
+  <p>The quantum computer that breaks RSA isn’t here yet. But the data it could read later is being sent today. If you build your crypto inventory now, enforce TLS 1.3 and ask about PQC with every purchase, you have enough time for an orderly migration before the 2030/2031 deadlines.</p>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/" rel="noopener">NSA – Post-Quantum Cybersecurity Resources</a></li>
+    <li><a href="https://www.bsi.bund.de/dok/TR-02102-en" rel="noopener">BSI – Technical Guideline TR-02102</a></li>
+    <li><a href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/-/4469093" rel="noopener">Microsoft – PQC algorithms in Windows Server 2025, Windows 11 and .NET 10</a></li>
+    <li><a href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619" rel="noopener">Microsoft – Post-quantum TLS in Windows</a></li>
+  </ul>
+
+  <div class="discuss">
+    <p><strong>Has your organization started thinking about post-quantum yet?</strong> Join the discussion on LinkedIn.</p>
+    <a class="btn primary" href="https://www.linkedin.com/feed/update/urn:li:activity:7538617245997084672/" rel="noopener">Join the discussion on LinkedIn</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="../../assets/img/logo-c-light.svg" alt="ICTWelt" width="116" height="26">
+    <span>© 2026 ICTWelt · No cookies, no tracking</span>
+    <span><a href="https://github.com/ictwelt" rel="noopener">GitHub</a> · <a href="../../impressum.html">Legal notice &amp; privacy (German)</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
