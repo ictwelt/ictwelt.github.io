@@ -241,3 +241,16 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.12; margin: 0 0 .9r
 .article .sources li { font-size: .92rem; }
 .discuss { margin-top: 3rem; padding: 1.6rem; border-radius: var(--radius); border: 1px solid var(--border); background: linear-gradient(180deg, var(--surface-2), var(--surface)); }
 .discuss p { margin: 0 0 1.1rem; }
+
+/* Teilen-Leiste (Blog) */
+.share { margin-top: 2.6rem; padding: 1.6rem 0 0; border-top: 1px solid var(--border); }
+.share-title { margin: 0 0 .9rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.share-links { display: flex; flex-wrap: wrap; gap: .55rem; }
+.share-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .95rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: .88rem; text-decoration: none; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+.share-btn svg { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--gold); }
+.share-btn:hover, .share-btn:focus-visible { border-color: var(--gold); background: var(--surface-2); color: var(--gold-2); }
+.share-btn.native { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #1a1408; border-color: transparent; font-weight: 600; }
+.share-btn.native svg { color: #1a1408; }
+.share-btn.copied { border-color: #3fb950; color: #7ee787; }
+.share + .discuss { margin-top: 2rem; }
+.share-btn[hidden] { display: none; }
